@@ -1,166 +1,6 @@
-// // #include <iostream>
-// // #include <termios.h>
-// // #include <unistd.h>
-// // #include <sys/select.h>
-// // #include <csignal>
-
-// // using namespace std;
-
-// // const int MAXX = 80, MAXY = 24;
-// // bool marked[MAXY + 1][MAXX + 1] = {};  // track which cells have a dot
-
-// // void gotoxy(int x, int y) {
-// //     cout << "\033[" << y << ";" << x << "H" << flush;
-// // }
-
-// // void enableRawMode() {
-// //     termios raw;
-// //     tcgetattr(STDIN_FILENO, &raw);
-// //     raw.c_lflag &= ~(ICANON | ECHO);
-// //     raw.c_cc[VMIN]  = 0;
-// //     raw.c_cc[VTIME] = 0;
-// //     tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
-// // }
-
-// // void disableRawMode() {
-// //     termios cooked;
-// //     tcgetattr(STDIN_FILENO, &cooked);
-// //     cooked.c_lflag |= (ICANON | ECHO);
-// //     tcsetattr(STDIN_FILENO, TCSAFLUSH, &cooked);
-// // }
-
-// // bool kbhit() {
-// //     fd_set fds;
-// //     FD_ZERO(&fds);
-// //     FD_SET(STDIN_FILENO, &fds);
-// //     timeval tv = {0, 0};
-// //     return select(STDIN_FILENO + 1, &fds, nullptr, nullptr, &tv) > 0;
-// // }
-
-// // int getch() {
-// //     unsigned char ch;
-// //     read(STDIN_FILENO, &ch, 1);
-// //     return ch;
-// // }
-
-// // int main() {
-// //     cout << "\033[?25l" << "\033[2J";
-
-// //     int x = 10, y = 10;
-// //     char player = '@';
-// //     char trail  = '.';
-
-// //     cout << "Arrows: move | Enter: mark dot | ESC: quit" << endl;
-
-// //     enableRawMode();
-// //     signal(SIGINT, [](int) {
-// //         disableRawMode();
-// //         cout << "\033[?25h" << endl;
-// //         exit(0);
-// //     });
-
-// //     gotoxy(x, y);
-// //     cout << player << flush;
-
-// //     while (true) {
-// //         if (kbhit()) {
-// //             int key = getch();
-
-// //             if (key == 27) {
-// //                 if (kbhit()) {
-// //                     int second = getch();
-// //                     if (second == '[') {
-// //                         int third = getch();
-// //                         int newX = x, newY = y;
-// //                         switch (third) {
-// //                             case 'A': newY--; break;
-// //                             case 'B': newY++; break;
-// //                             case 'C': newX++; break;
-// //                             case 'D': newX--; break;
-// //                         }
-
-// //                         if (newX < 1 || newX > MAXX || newY < 1 || newY > MAXY) break;
-
-// //                         // Erase old position: show dot if marked, else space
-// //                         gotoxy(x, y);
-// //                         cout << (marked[y][x] ? trail : ' ') << flush;
-
-// //                         x = newX;
-// //                         y = newY;
-// //                         gotoxy(x, y);
-// //                         cout << player << flush;
-// //                     }
-// //                 } else {
-// //                     disableRawMode();
-// //                     cout << "\033[?25h" << endl;
-// //                     return 0;
-// //                 }
-// //             }
-// //             else if (key == 13 || key == 10) {
-// //                 // Mark this cell permanently
-// //                 marked[y][x] = true;
-// //             }
-// //         }
-
-// //         usleep(50000);
-// //     }
-
-// //     disableRawMode();
-// //     cout << "\033[?25h" << endl;
-// //     return 0;
-// // }   
-
-// // #include <iostream>
-// // using namespace std;
-
-// // int main() {
-// //     enum difficulty {novoice = 10, easy = 20, normal= 30, hard = 40};
-
-// //     difficulty myDiffculty = easy;
-// //     cout << myDiffculty << endl; 
-// // }
-
-// #include <iostream>
-// using namespace std;
-
-// int main() {
-//     enum difficulty {novoice, easy, medium, hard, unbeatable};
-//     int n;
-//     difficulty myDifficulty =  novoice;
-//     cout << "Enter your difficulty level" << endl;
-//     cin >> n;
-
-//     switch (n) {
-//         case 1:
-//             myDifficulty = novoice;
-//             cout << "novoice" << endl;
-//             break;
-//         case 2:
-//             myDifficulty = easy;
-//             cout << "easy" << endl;
-//             break;
-//         case 3:
-//             myDifficulty = medium;
-//             cout << "medium" << endl;
-//             break;
-//         case 4:
-//             myDifficulty = hard;
-//             cout << "hard" << endl;
-//             break;
-//         case 5:
-//             myDifficulty = unbeatable;
-//             cout << "unbeatable" << endl;
-//             break;
-//     }
-
-// }
-
 #include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
- 
-using namespace std;
+#include <bits/stdc++.h>
+ using namespace std;
  
 // global constants
 const char X = 'X';
@@ -168,8 +8,8 @@ const char O = 'O';
 const char EMPTY = ' ';
 const char TIE = 'T';
 const char NO_ONE = 'N';
- 
-// function prototypes
+
+
 void instructions();
 char askYesNo(string question);
 int askNumber(string question, int high, int low = 0);
@@ -182,9 +22,7 @@ int humanMove(const vector<char>& board, char human);
 int computerMove(vector<char> board, char computer);
 void announceWinner(char winner, char computer, char human);
  
-// main function
-int main()
-{
+int main() {
     int move;
     const int NUM_SQUARES = 9;
     vector<char> board(NUM_SQUARES, EMPTY);
@@ -195,15 +33,12 @@ int main()
     char turn = X;
     displayBoard(board);
  
-    while (winner(board) == NO_ONE)
-    {
-        if (turn == human)
-        {
+    while (winner(board) == NO_ONE) {
+        if (turn == human) {
             move = humanMove(board, human);
             board[move] = human;
         }
-        else
-        {
+        else {
             move = computerMove(board, computer);
             board[move] = computer;
         }
@@ -216,8 +51,7 @@ int main()
     return 0;
 }
  
-void instructions()
-{
+void instructions() {
     cout << "Welcome to the ultimate man-machine showdown: Tic-Tac-Toe.\n";
     cout << "--where human brain is pit against silicon processor\n\n";
  
@@ -233,11 +67,9 @@ void instructions()
     cout << "Prepare yourself, human. The battle is about to begin.\n\n";
 }
  
-char askYesNo(string question)
-{
+char askYesNo(string question) {
     char response;
-    do
-    {
+    do {
         cout << question << " (y/n): ";
         cin >> response;
     } while (response != 'y' && response != 'n');
@@ -245,11 +77,9 @@ char askYesNo(string question)
     return response;
 }
  
-int askNumber(string question, int high, int low)
-{
+int askNumber(string question, int high, int low) {
     int number;
-    do
-    {
+    do {
         cout << question << " (" << low << " - " << high << "): ";
         cin >> number;
     } while (number > high || number < low);
@@ -257,35 +87,28 @@ int askNumber(string question, int high, int low)
     return number;
 }
  
-char humanPiece()
-{
+char humanPiece() {
     char go_first = askYesNo("Do you require the first move?");
-    if (go_first == 'y')
-    {
+    if (go_first == 'y') {
         cout << "\nThen take the first move. You will need it.\n";
         return X;
     }
-    else
-    {
+    else {
         cout << "\nYour bravery will be your undoing. . . I will go first.\n";
         return O;
     }
 }
  
-char opponent(char piece)
-{
-    if (piece == X)
-    {
+char opponent(char piece) {
+    if (piece == X) {
         return O;
     }
-    else
-    {
+    else {
         return X;
     }
 }
  
-void displayBoard(const vector<char>& board)
-{
+void displayBoard(const vector<char>& board) {
     cout << "\n\t" << board[0] << " | " << board[1] << " | " << board[2];
     cout << "\n\t" << "-------";
     cout << "\n\t" << board[3] << " | " << board[4] << " | " << board[5];
@@ -294,9 +117,7 @@ void displayBoard(const vector<char>& board)
     cout << "\n\n";
 }
  
-char winner(const vector<char>& board)
-{
-    // all possible winning rows
+char winner(const vector<char>& board) {
     const int WINNING_ROWS[8][3] = { {0, 1, 2},
                                      {3, 4, 5},
                                      {6, 7, 8},
@@ -306,37 +127,28 @@ char winner(const vector<char>& board)
                                      {0, 4, 8},
                                      {2, 4, 6} };
     const int TOTAL_ROWS = 8;
- 
-    // if any winning row has three values that are the same (and not EMPTY),
-    // then we have a winner
-    for(int row = 0; row < TOTAL_ROWS; ++row)
-    {
+
+    for(int row = 0; row < TOTAL_ROWS; ++row) {
         if ( (board[WINNING_ROWS[row][0]] != EMPTY) &&
              (board[WINNING_ROWS[row][0]] == board[WINNING_ROWS[row][1]]) &&
-             (board[WINNING_ROWS[row][1]] == board[WINNING_ROWS[row][2]]) )
-        {
-            return board[WINNING_ROWS[row][0]];
+             (board[WINNING_ROWS[row][1]] == board[WINNING_ROWS[row][2]]) ) {
+                 return board[WINNING_ROWS[row][0]];
         }
     }
- 
-    // since nobody has won, check for a tie (no empty squares left)
+
     if (count(board.begin(), board.end(), EMPTY) == 0)
         return TIE;
  
-    // since nobody has won and it isn't a tie, the game ain't over
     return NO_ONE;
 }
  
-bool isLegal(int move, const vector<char>& board)
-{
+bool isLegal(int move, const vector<char>& board) {
     return (board[move] == EMPTY);
 }
  
-int humanMove(const vector<char>& board, char human)
-{
+int humanMove(const vector<char>& board, char human) {
     int move = askNumber("Where will you move?", (board.size() - 1));
-    while (!isLegal(move, board))
-    {
+    while (!isLegal(move, board) {
         cout << "\nThat square is already occupied, foolish human.\n";
         move = askNumber("Where will you move?", (board.size() - 1));
     }
@@ -345,62 +157,47 @@ int humanMove(const vector<char>& board, char human)
     return move;
 }
  
-int computerMove(vector<char> board, char computer)
-{
+int computerMove(vector<char> board, char computer) {
     unsigned int move = 0;
     bool found = false;
  
-    //if computer can win on next move, that's the move to make
-    while (!found && move < board.size())
-    {
-        if (isLegal(move, board))
-        {
+    while (!found && move < board.size()) {
+        if (isLegal(move, board)) {
             board[move] = computer;
             found = winner(board) == computer;
             board[move] = EMPTY;
         }
  
-        if (!found)
-        {
+        if (!found) {
             ++move;
         }
     }
  
-    //otherwise, if human can win on next move, that's the move to make
-    if (!found)
-    {
+    if (!found) {
         move = 0;
         char human = opponent(computer);
  
-        while (!found && move < board.size())
-        {
-            if (isLegal(move, board))
-            {
+        while (!found && move < board.size()) {
+            if (isLegal(move, board)) {
                 board[move] = human;
                 found = winner(board) == human;
                 board[move] = EMPTY;
             }
  
-            if (!found)
-            {
+            if (!found) {
                 ++move;
             }
         }
     }
- 
-    //otherwise, moving to the best open square is the move to make
-    if (!found)
-    {
+
+    if (!found) {
         move = 0;
         unsigned int i = 0;
  
         const int BEST_MOVES[] = {4, 0, 2, 6, 8, 1, 3, 5, 7};
-        //pick best open square
-        while (!found && i < board.size())
-        {
+        while (!found && i < board.size()) {
             move = BEST_MOVES[i];
-            if (isLegal(move, board))
-            {
+            if (isLegal(move, board)) {
                 found = true;
             }
  
@@ -412,24 +209,20 @@ int computerMove(vector<char> board, char computer)
     return move;
 }
  
-void announceWinner(char winner, char computer, char human)
-{
-    if (winner == computer)
-    {
+void announceWinner(char winner, char computer, char human) {
+    if (winner == computer) {
         cout << winner << "'s won!\n";
         cout << "As I predicted, human, I am triumphant once more -- proof\n";
         cout << "that computers are superior to humans in all regards.\n";
     }
  
-    else if (winner == human)
-    {
+    else if (winner == human) {
         cout << winner << "'s won!\n";
         cout << "No, no! It cannot be! Somehow you tricked me, human.\n";
         cout << "But never again! I, the computer, so swear it!\n";
     }
  
-    else
-    {
+    else {
         cout << "It's a tie.\n";
         cout << "You were most lucky, human, and somehow managed to tie me.\n";
         cout << "Celebrate. . . for this is the best you will ever achieve.\n";
